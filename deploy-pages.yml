@@ -42,14 +42,21 @@ jobs:
             --exclude='dashboard-veriyle-ornek.png' --exclude='dashboard-yeni-ogrenci.png' \
             --exclude='examcards-mobile.png' --exclude='hero-animasyon.gif' \
             --exclude='soru-bankasi-masaustu.png' --exclude='soru-bankasi-telefon.png' \
+            --exclude='toolnova-widget.html' \
             ./ _site/
+          # toolnova-widget.html is a copy-paste snippet for pasting into other
+          # pages (no <!doctype>, no <head>/<title> -- it's not a page of its
+          # own). It is already embedded directly inside index.html; publishing
+          # this file too would make it a second, content-less, doctype-less
+          # "page" at /toolnova-widget.html for crawlers to find.
           touch _site/.nojekyll
           # Sanity check: fail the deploy loudly instead of silently publishing
           # debris again if one of these ever reappears in _site (renamed,
           # re-added, or this exclude list falls out of date).
           for f in "practice-engine-core.txt" "practice-engine-core.js.txt" \
                    "practice-engine-core-INDIRIP-JS-YAP.txt" "404 (1).html" \
-                   "hero-animasyon.gif" "KURULUM.md" "BACKEND-SETUP.md"; do
+                   "hero-animasyon.gif" "KURULUM.md" "BACKEND-SETUP.md" \
+                   "toolnova-widget.html"; do
             if [ -e "_site/$f" ]; then
               echo "::error::'$f' leaked into _site/ -- this file should not be public. Check the rsync --exclude list above."
               exit 1
